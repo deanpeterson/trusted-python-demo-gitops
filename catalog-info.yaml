@@ -1,0 +1,21 @@
+apiVersion: backstage.io/v1alpha1
+kind: Resource
+metadata:
+  name: trusted-python-demo-gitops
+  description: This is GitOps manifest for trusted-python-demo   
+  links:
+    - url: https://www.redhat.com/en/solutions/trusted-software-supply-chain
+      title: Trusted Secure Supply Chain 
+      icon: dashboard
+      type: admin-dashboard
+  annotations:    
+    argocd/app-selector: tssc/gitops=trusted-python-demo
+    backstage.io/kubernetes-id: trusted-python-demo 
+    backstage.io/techdocs-ref: dir:. 
+    janus-idp.io/tekton: trusted-python-demo
+spec:
+  type: gitops
+  owner: user:default/guest 
+  lifecycle: experimental
+  dependsOn:
+    - component:trusted-python-demo
